@@ -1,0 +1,34 @@
+{
+  "pessoal": [
+    {
+      "id": "1",
+      "nome": "Alimentação",
+      "descricao": "Compras mensais no supermercado",
+      "tipo": "Despesa",
+      "data": "30/10/2025"
+    },
+    {
+      "id": "5722",
+      "nome": "Transporte",
+      "descricao": "Gasto com gasolina",
+      "tipo": "Despesa",
+      "data": "01/11/2025"
+    }
+  ],
+  "comercial": [
+    {
+      "id": "1",
+      "nome": "Aluguel loja",
+      "tipo": "Despesa",
+      "descricao": "Pagamento mensal do aluguel da loja",
+      "data": "25/10/2025"
+    },
+    {
+      "id": "3940",
+      "nome": "Funcionários",
+      "descricao": "salário dos funcionários",
+      "tipo": "Despesa",
+      "data": "01/11/2025"
+    }
+  ]
+}
