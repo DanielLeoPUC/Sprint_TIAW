@@ -8,7 +8,7 @@
       "data": "30/10/2025"
     },
     {
-      "id": "5722",
+      "id": "2",
       "nome": "Transporte",
       "descricao": "Gasto com gasolina",
       "tipo": "Despesa",
@@ -19,14 +19,14 @@
     {
       "id": "1",
       "nome": "Aluguel loja",
-      "tipo": "Despesa",
       "descricao": "Pagamento mensal do aluguel da loja",
+      "tipo": "Despesa",
       "data": "25/10/2025"
     },
     {
-      "id": "3940",
-      "nome": "Funcionários",
-      "descricao": "salário dos funcionários",
+      "id": "508c",
+      "nome": "Produtos",
+      "descricao": "Compra de produtos",
       "tipo": "Despesa",
       "data": "01/11/2025"
     }
