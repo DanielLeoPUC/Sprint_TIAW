@@ -1,15 +1,15 @@
-const BASE_URL = "https://13244307-17dc-4e62-b7be-8e14186a8835-00-uxrxsojfidow.janeway.replit.dev";
+const BASE_URL = window.location.origin;
 
 async function carregarcategorias() {
   try {
     const respostap = await fetch(`${BASE_URL}/pessoal`);
     const dadosP = await respostap.json();
 
-    const lista_p = document.getElementById("lista-pessoal");
-    const lista_c = document.getElementById("lista-comercial");
-
     const respostac = await fetch(`${BASE_URL}/comercial`);
     const dadosC = await respostac.json();
+
+    const lista_p = document.getElementById("lista-pessoal");
+    const lista_c = document.getElementById("lista-comercial");
 
     let strTextoPessoal = "";
     let strTextoComercial = "";
@@ -48,7 +48,9 @@ async function carregarcategorias() {
 async function InserirCategoriasPessoal() {
   try {
     let nome = document.getElementById("categoria_pessoal_nome").value.trim();
-    let descricao = document.getElementById("categoria_pessoal_descricao").value.trim();
+    let descricao = document
+      .getElementById("categoria_pessoal_descricao")
+      .value.trim();
     let tipo = document.getElementById("tipo_pessoal").value.trim();
     let data = DataAtualeFormatada();
 
@@ -58,7 +60,7 @@ async function InserirCategoriasPessoal() {
     }
 
     if (await VerificarSeJaExisteCategoria("pessoal", nome)) {
-      alert("Já existe uma categoria com esse nome!");
+      alert("Já existe uma categoria pessoal com esse nome!");
       return;
     }
 
@@ -80,7 +82,9 @@ async function InserirCategoriasPessoal() {
 async function InserirCategoriasComerciais() {
   try {
     let nome = document.getElementById("categoria_comercial_nome").value.trim();
-    let descricao = document.getElementById("categoria_comercial_descricao").value.trim();
+    let descricao = document
+      .getElementById("categoria_comercial_descricao")
+      .value.trim();
     let tipo = document.getElementById("tipo_comercial").value.trim();
     let data = DataAtualeFormatada();
 
@@ -90,7 +94,7 @@ async function InserirCategoriasComerciais() {
     }
 
     if (await VerificarSeJaExisteCategoria("comercial", nome)) {
-      alert("Já existe uma categoria com esse nome!");
+      alert("Já existe uma categoria comercial com esse nome!");
       return;
     }
 
@@ -111,26 +115,38 @@ async function InserirCategoriasComerciais() {
 
 function DataAtualeFormatada() {
   const agora = new Date();
-  const dia = String(agora.getDate()).padStart(2, "0");
-  const mes = String(agora.getMonth() + 1).padStart(2, "0");
-  const ano = String(agora.getFullYear());
-  return `${dia}/${mes}/${ano}`;
+  const opcoesData = { timeZone: "America/Sao_Paulo" };
+  const data = agora.toLocaleDateString("pt-BR", opcoesData);
+  const hora = agora.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "America/Sao_Paulo",
+  });
+  return `${data} ${hora}`;
 }
 
 async function VerificarSeJaExisteCategoria(endpoint, nome) {
   try {
     const resp = await fetch(`${BASE_URL}/${endpoint}`);
     if (!resp.ok) return false;
-
     const lista = await resp.json();
     if (!Array.isArray(lista)) return false;
 
-    const verificar = String(nome || "").trim().toLowerCase();
+    const normalizar = (txt) =>
+      txt
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+
+    const nomeNormalizado = normalizar(nome);
+
     return lista.some(
       (item) =>
         item &&
         typeof item.nome === "string" &&
-        item.nome.trim().toLowerCase() === verificar
+        normalizar(item.nome) === nomeNormalizado,
     );
   } catch (e) {
     console.error(`[${endpoint}] Erro na verificação:`, e);
@@ -150,4 +166,4 @@ function LimparFormularioComercial() {
   document.getElementById("tipo_comercial").value = "Despesa";
 }
 
-carregarcategorias();
+window.onload = carregarcategorias;

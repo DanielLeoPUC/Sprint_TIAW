@@ -13,6 +13,13 @@
       "descricao": "Gasto com gasolina",
       "tipo": "Despesa",
       "data": "01/11/2025"
+    },
+    {
+      "id": "646b",
+      "nome": "Venda de móveis",
+      "descricao": "Venda de móveis que eu não uso mais",
+      "tipo": "Receita",
+      "data": "02/11/2025"
     }
   ],
   "comercial": [
