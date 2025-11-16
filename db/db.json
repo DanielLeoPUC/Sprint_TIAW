@@ -1,41 +1,20 @@
 {
   "pessoal": [
     {
-      "id": "1",
-      "nome": "Alimentação",
-      "descricao": "Compras mensais no supermercado",
-      "tipo": "Despesa",
-      "data": "30/10/2025"
-    },
-    {
-      "id": "2",
-      "nome": "Transporte",
-      "descricao": "Gasto com gasolina",
-      "tipo": "Despesa",
-      "data": "01/11/2025"
-    },
-    {
-      "id": "646b",
-      "nome": "Venda de móveis",
-      "descricao": "Venda de móveis que eu não uso mais",
-      "tipo": "Receita",
-      "data": "02/11/2025"
+      "nome": "xzcvXCvcvxcv",
+      "descricao": "vcvcvxcvc",
+      "tipo": "Investimentos",
+      "data": "16/11/2025 00:24",
+      "id": "b769"
     }
   ],
   "comercial": [
     {
-      "id": "1",
-      "nome": "Aluguel loja",
-      "descricao": "Pagamento mensal do aluguel da loja",
-      "tipo": "Despesa",
-      "data": "25/10/2025"
-    },
-    {
-      "id": "508c",
-      "nome": "Produtos",
-      "descricao": "Compra de produtos",
-      "tipo": "Despesa",
-      "data": "01/11/2025"
+      "nome": "Lucro por venda",
+      "descricao": "Lucro total dos profgfgdutog",
+      "tipo": "Vendas",
+      "data": "16/11/2025 00:23",
+      "id": "4392"
     }
   ]
 }
